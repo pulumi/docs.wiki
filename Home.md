@@ -1,1 +1,1 @@
-See https://github.com/pulumi/docs/wiki/Documentation-style-guide
+See [Documentation style guide](https://github.com/pulumi/docs/wiki/Documentation-style-guide)
