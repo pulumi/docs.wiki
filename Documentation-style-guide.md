@@ -1,6 +1,6 @@
 ## Language and terminology styles
 
-- Top level headings use *Sentence case**. (Note: as of 1/4/18, we have a mix of title and sentence case. Needs to be improved.)
+- Top level headings use **Sentence case**. (Note: as of 1/4/18, we have a mix of title and sentence case. Needs to be improved.)
 - All other headings use **Sentence case**, where only the first word and any proper nouns have a capital letter.
 - Use capitalization only for a proper noun, and use throughout. For example, "stack" should almost always be lowercase in text
 
