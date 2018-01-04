@@ -13,3 +13,4 @@ See [Documentation style guide](https://github.com/pulumi/docs/wiki/Documentatio
   - First mention: **Pulumi Console**. Future mentions: **console**. 
 - **Pulumi access token**. Token that you use to login to the Pulumi CLI. Not a proper noun. 
   - *Usage:* copy your Pulumi access token from the **Account** page on the console.
+- **stack**. Either a **managed** or **local** stack. The default is managed, so use extra words when describing the local case.
