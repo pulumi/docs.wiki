@@ -1,1 +1,1 @@
-Welcome to the docs wiki!
+See https://github.com/pulumi/docs/wiki/Documentation-style-guide
