@@ -20,4 +20,4 @@
 
 ## Sections
 
-If a tutorial has more following tutorials, use a **Next steps** section at the end. If it is a reference article that links to other reference material, use **Learn more**.
+If a tutorial has more following tutorials, use a **Next steps** section at the end. If you're linking to other reference material, use **Learn more**.
