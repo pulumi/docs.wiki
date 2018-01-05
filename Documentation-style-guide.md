@@ -16,3 +16,4 @@
 - Use double-asterisks for bold `**`
 - Use underscore for italic `_`
 - Use triple-backtick and language for code formatting, e.g. ```typescript
+- Don't use hard linebreaks. They are discouraged by the the kramdown formatter, which calls it "lazy syntax". See [kramdown Syntax](https://kramdown.gettalong.org/syntax.html).
