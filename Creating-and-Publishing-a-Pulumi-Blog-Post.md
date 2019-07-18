@@ -2,7 +2,7 @@ So you're interested in writing a blog post? Great! Follow these steps to make i
 
 ## Set Up Your Development Environment
 
-If you haven't already, clone this repository and [follow the instructions in the README](https://github.com/pulumi/docs#pulumi-documentation-site) to set up your environment and run the development web  server. Once you're able to run:
+If you haven't already, clone this repository and [follow the instructions in the README](https://github.com/pulumi/docs#pulumi-documentation-site) to set up your environment and run the development web  server. Once you're able to run
 
 ```
 make serve
@@ -18,13 +18,13 @@ and browse the site locally, you're ready to move on to the next section.
     hugo new --kind blog-post blog/my-new-post
     ```
     
-    This will create a minimal post browseable at http://localhost:1313/blog/. You'll find the new post's source file at `content/blog/_index.md`, containing the set of [Hugo front matter](https://gohugo.io/content-management/front-matter/) properties you'll need to get started: 
+    This will create a minimal post browseable at http://localhost:1313/blog/. You'll find the new post's source file at `content/blog/my-new-post/_index.md` containing the set of [Hugo front matter](https://gohugo.io/content-management/front-matter/) properties you'll need to get started: 
   
     ```
     ---
     title: "My New Post"
     date: 2019-07-17T14:26:50-07:00
-    publishDate: 2019-07-17T14:26:50-07:00
+    draft: true
     meta_image: meta.png
     authors:
         - joe-duffy
@@ -33,9 +33,9 @@ and browse the site locally, you're ready to move on to the next section.
     ---
     ```
 
-    Feel free to adjust these properties as needed (including the post URL, of course). 
+    Feel free to adjust the title, authors (more on this below) and tags as appropriate. To change the post URL, simply rename the folder containing `_index.md`; changing the folder name to `my-awesome-post`, for example, would result in a post ultimately published at https://www.pulumi.com/blog/my-awesome-post.
     
-    Keep in mind that **only posts dated prior to "now" (meaning the moment the build process begins) and _not_ marked `draft` will published to production.** The development server renders both future and draft content (so you can work on scheduled posts in advance), but the build process does not, so before submitting your post, make sure its `draft` property has either been removed or set to `false`, and that its `publishDate` (including the time, and timezone offset) corresponds to the earliest date you'd like the post to be published.
+    **Keep in mind that only posts dated prior to "now" (meaning the moment the build process begins) and _not_ marked as `draft`s will published to production.** The development server renders both future and draft content (so you can work on scheduled posts in advance), but the build process does not; see below for details on scheduling posts for future publishing.
     
 2. If you don't already have a [TOML](https://github.com/toml-lang/toml) file [in the `team` directory](https://github.com/pulumi/docs/tree/master/data/team/team) of the repo, create one now. For Pulumi employees, that file should look something like this:
 
@@ -96,9 +96,9 @@ To add images to the body of your post, first place them within in the folder co
 
 #### Social ("Meta") Images
 
-When you generated the new post, an [OpenGraph](http://ogp.me/) placeholder image was included for you, and a reference to that image was added to the post's frontmatter as well, as its `meta_image`. The `meta_image` is meant to accompany the post in social previews (Twitter cards, unfurled Slack links, etc.) and on the Pulumi blog homepage. It's optional, but recommended, as it can help to make your post more attractive and informative. 
+When you generated the new post, an [OpenGraph](http://ogp.me/) placeholder image was included for you, and a reference to that image was added to the post's frontmatter as well, as its `meta_image`. The `meta_image` is meant to accompany the post in social previews (Twitter cards, unfurled Slack links, etc.) and on the Pulumi blog home page. It's optional, but recommended, as it can help to make your post more attractive and informative. 
 
-For best results, we suggest the following specs for `meta_image`s, mostly based on [Twitter's dev docs](https://developer.twitter.com/en/docs/tweets/optimize-with-cards/overview/abouts-cards):
+For best results, we suggest the following specs for `meta_image`s, largely based on [Twitter's dev documentation](https://developer.twitter.com/en/docs/tweets/optimize-with-cards/overview/abouts-cards):
 
 Aspect Ratio  | Minimum Size  | Format  | Background
 ------------- | ------------- | ------- | ------------------------
@@ -114,7 +114,7 @@ To embed a YouTube video, you can use Hugo's built-in [`youtube` shortcode](http
 {{< youtube "kDB-YRKFfYE?rel=0" >}}
 ```
 
-For videos belonging to the [Pulumi YouTube channel](https://www.youtube.com/channel/UC2Dhyn4Ev52YSbcpfnfP0Mw), you'll usually want to append the `?rel=0` query parameter as well (as above), which tells YouTube to limit the suggestions it makes when a video finishes playing to those from the same channel. Learn more about [player parameters here](https://developers.google.com/youtube/player_parameters).
+For videos belonging to the [Pulumi YouTube channel](https://www.youtube.com/channel/UC2Dhyn4Ev52YSbcpfnfP0Mw), you'll usually want to append the `?rel=0` query parameter as well (as above), which tells YouTube to limit the suggestions it makes when a video finishes playing to those from the same channel. Learn more about additional [player parameters here](https://developers.google.com/youtube/player_parameters).
 
 #### Tweets
 
@@ -128,6 +128,11 @@ For lots more Hugo shortcode fun, [go here](https://gohugo.io/content-management
 
 ## Done? Submit!
 
-When you're ready to submit your post for review, just issue a Pull Request against the `master` branch of the repo, and the team will have a look. Once merged &mdash; provided its `publishDate` isn't sometime in the future and its `draft` status is no longer `true` &mdash; the post will be deployed to https://www.pulumi.com/.  
-    
+When you're ready to submit your post for review, issue a Pull Request against the `master` branch of the repo, and the team will have a look. Once merged &mdash; provided its `date` has passed and its `draft` status is no longer `true` &mdash; the post will be deployed to https://www.pulumi.com/.  
+
+## A Note on Dates and Scheduling for Future Publishing
+
+If you'd like your post to be published at some point later, you have a couple of options. Since the build process is triggered by (and so requires) a commit to `master`, you can either wait for the post's `date` to pass, remove its `draft` setting (or change it to `false`), and _then_ merge it, or leave its `draft` property `true`, merge, then change the property to `false` once the `date`'s gone by. If a post happens to get merged with `draft: false` and a future date, the resulting build will exclude post, requiring a commit of some sort to occur _after_ its `date` in order to trigger a build and get the post published. 
+
+For this reason, leaving the `draft` property `true` until you're actually ready to publish gives you an easy way to kick off a build when the time comes.  
     
