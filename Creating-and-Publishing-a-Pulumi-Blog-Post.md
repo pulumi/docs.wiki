@@ -1,0 +1,133 @@
+So you're interested in writing a blog post? Great! Follow these steps to make it happen.
+
+## Set Up Your Development Environment
+
+If you haven't already, clone this repository and [follow the instructions in the README](https://github.com/pulumi/docs#pulumi-documentation-site) to set up your environment and run the development web  server. Once you're able to run:
+
+```
+make serve
+```
+
+and browse the site locally, you're ready to move on to the next section.
+
+## Make a New Post
+
+1. Resist the temptation to copy-and-tweak an existing post! Instead, paste the following command into the terminal (at the root of the project) to generate a new one:
+
+    ```
+    hugo new --kind blog-post blog/my-new-post
+    ```
+    
+    This will create a minimal post browseable at http://localhost:1313/blog/. You'll find the the new post's source file at `content/blog/_index.md`, containing the minimum set of [Hugo front matter](https://gohugo.io/content-management/front-matter/) properties you'll need to get started: 
+  
+    ```
+    ---
+    title: "My New Post"
+    date: 2019-07-17T14:26:50-07:00
+    publishDate: 2019-07-17T14:26:50-07:00
+    meta_image: meta.png
+    authors:
+        - joe-duffy
+    tags:
+        - some-tag
+    ---
+    ```
+
+    Feel free to adjust these properties as needed (including the post URL, of course). 
+    
+    Keep in mind that **only posts dated prior to "now" (meaning the moment the build process begins) and _not_ marked `draft` will published to production.** The development server renders both future and draft content (so you can work on scheduled posts in advance), but the build process does not, so before submitting your post, make sure its `draft` property has either been removed or set to `false`, and that its `publishDate` (including the time, and timezone offset) corresponds to the earliest date you'd like the post to be published.
+    
+2. If you don't already have a [TOML](https://github.com/toml-lang/toml) file [in the `team` directory](https://github.com/pulumi/docs/tree/master/data/team/team) of the repo, create one now. For Pulumi employees, that file should look something like this:
+
+    ```
+    id = "christian-nunciato"
+    name = "Christian Nunciato"
+    title = "Software Engineer"
+    status = "active"
+
+    [social]
+    github = "cnunciato"
+    linkedin = "cnunciato"
+    twitter = "cnunciato"
+    ```
+    
+    For community contributors, it's mostly the same, but with a `status` of `guest`, and a more informative `title`:
+    
+    ```
+    id = "mikhail-shilkov"
+    name = "Mikhail Shilkov"
+    title = "Microsoft Azure MVP and early Pulumi user"
+    status = "guest"
+    ...
+    ```
+    
+    The `social` section, and the items within it, are optional.
+    
+    Once your team-member file's been created, update the new post's `authors` property to refer to your team member `id` string. If you're still running the development server, you should see the change reflected in the browser immediately.
+
+## Write Your Post
+
+Posts are written in [Markdown](https://daringfireball.net/projects/markdown/) and rendered with [BlackFriday](https://github.com/russross/blackfriday), Hugo's default Markdown processor. GitHub's [Mastering Markdown](https://guides.github.com/features/mastering-markdown/) guide is a helpful syntax reference if you need it.
+
+You can also include HTML in your posts, for more control over the output than Markdown can provide.
+
+### Code Blocks
+
+There are a couple of ways to do [syntax highlighing](https://gohugo.io/content-management/syntax-highlighting/) in Hugo, but we generally recommend [code fences](https://gohugo.io/content-management/syntax-highlighting/), along with an optional language specifier &mdash; e.g., for TypeScript:
+
+<pre>
+```typescript
+let bucket = new aws.s3.Bucket("stuff");
+...
+```
+</pre>
+
+[Additional languages are available](https://gohugo.io/content-management/syntax-highlighting/#list-of-chroma-highlighting-languages) as well. 
+
+### Media
+
+#### Inline Images
+
+To add images to the body of your post, first place them within in the folder containing the post's Markdown file (e.g., at `blog/my-new-post/platypus.png`), then reference them relatively:
+
+```
+![The humble platypus](platypus.png)
+```
+
+#### Social ("Meta") Images
+
+When you generated the new post, an [OpenGraph](http://ogp.me/) placeholder image was included for you, and a reference to that image was added to the post's frontmatter as well, as its `meta_image`. The `meta_image` is meant to accompany the post in social previews (Twitter cards, unfurled Slack links, etc.) and on the Pulumi blog homepage. It's optional, but recommended, as it can help to make your post more attractive and informative. 
+
+For best results, we suggest the following specs for `meta_image`s, mostly based on [Twitter's dev docs](https://developer.twitter.com/en/docs/tweets/optimize-with-cards/overview/abouts-cards):
+
+Aspect Ratio  | Minimum Size  | Format  | Background
+------------- | ------------- | ------- | ------------------------
+2:1           | 1600×800      | PNG     | Opaque (No Transparency)
+
+Remember to either replace the `meta_image` placeholder (or remove the property altogether) before submitting your post.
+
+#### Video
+
+To embed a YouTube video, you can use Hugo's built-in [`youtube` shortcode](https://gohugo.io/content-management/shortcodes/#youtube), which takes the video's YouTube ID, obtainable from its public URL on youtube.com:
+
+```
+{{< youtube "kDB-YRKFfYE?rel=0" >}}
+```
+
+For videos belonging to the [Pulumi YouTube channel](https://www.youtube.com/channel/UC2Dhyn4Ev52YSbcpfnfP0Mw), you'll usually want to append the `?rel=0` query parameter as well (as above), which tells YouTube to limit the suggestions it makes when a video finishes playing to those from the same channel. Learn more about [player parameters here](https://developers.google.com/youtube/player_parameters).
+
+#### Tweets
+
+There's a Hugo [shortcode for Tweets](https://gohugo.io/content-management/shortcodes/#tweet), too, which accepts a Tweet ID, accessible [from its permalink](https://twitter.com/jcreed/status/1147203941609984002):
+
+```
+{{< tweet 1147203941609984002 >}}
+```
+
+For lots more Hugo shortcode fun, [go here](https://gohugo.io/content-management/shortcodes).
+
+## Done? Submit!
+
+When you're ready to submit your post for review, just issue a Pull Request against the `master` branch of the repo, and the team will have a look. Once merged &mdash; provided its `publishDate` isn't sometime in the future and its `draft` status is no longer `true` &mdash; the post will be deployed to https://www.pulumi.com/.  
+    
+    
